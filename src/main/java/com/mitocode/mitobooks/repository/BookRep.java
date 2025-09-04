@@ -1,4 +1,7 @@
 package com.mitocode.mitobooks.repository;
 
-public interface BookRep {
+import com.mitocode.mitobooks.model.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface BookRep extends JpaRepository<Book,Integer> {
 }
