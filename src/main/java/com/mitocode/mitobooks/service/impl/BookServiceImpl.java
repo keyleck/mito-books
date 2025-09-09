@@ -1,16 +1,17 @@
-package com.mitocode.mitobooks.service;
+package com.mitocode.mitobooks.service.impl;
 
 import com.mitocode.mitobooks.model.Book;
+import com.mitocode.mitobooks.model.Category;
 import com.mitocode.mitobooks.repository.BookRep;
+import com.mitocode.mitobooks.service.BookService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class BookServiceImpl implements  BookService{
+public class BookServiceImpl implements BookService {
 
     private final BookRep repo;
 
@@ -20,8 +21,8 @@ public class BookServiceImpl implements  BookService{
     }
 
     @Override
-    public Book update(Book book) {
-        book.setIdBook(book.getIdBook());
+    public Book update(Integer id, Book book) {
+        book.setIdBook(id);
         return repo.save(book);
     }
 
@@ -32,7 +33,8 @@ public class BookServiceImpl implements  BookService{
 
     @Override
     public Book findById(Integer id) {
-        return repo.findById(id).get();
+        return repo.findById(id).orElse(new Book(999,"Default",new Category(999,
+                "NO CATEGORY"),false));
     }
 
     @Override

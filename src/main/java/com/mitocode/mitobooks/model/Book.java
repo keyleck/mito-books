@@ -15,6 +15,11 @@ public class Book {
     private int idBook;
     @Column(name="book_tittle",length=100,nullable=false)
     private String title;
+
+    @ManyToOne
+    @JoinColumn(name = "id_category",nullable=false)
+    private Category category;
+
     @Column(nullable=false)
     private boolean enabled;
 }
